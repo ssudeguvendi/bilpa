@@ -103,7 +103,7 @@
 @media(max-width:650px){.more-products{margin:48px auto 58px;padding:0 16px;text-align:left}.more-products-intro{margin-left:0}.more-products-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:13px;padding:2px 1px 12px;scrollbar-width:none}.more-products-track::-webkit-scrollbar{display:none}.more-product-card{flex:0 0 84%;min-height:210px;scroll-snap-align:start}.more-product-card img{min-height:210px}.more-products-note{text-align:center}.more-products-whatsapp{display:flex;width:100%;box-sizing:border-box}}
 
 </style>
-<script defer src="script.js?v=20260930-51"></script>
+<script defer src="script.js?v=20261201-porcelain"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -244,7 +244,7 @@
             </button>
         </div>
 
-        <div id="stoneProcessingCatalogs" class="cutting-category-grid stone-processing-catalogs" aria-label="Mermer ve granit katalogları" hidden>
+        <div id="stoneProcessingCatalogs" class="cutting-category-grid stone-processing-catalogs" aria-label="Mermer, granit ve porselen katalogları" hidden>
             <div class="kategori-kart cutting-category-card" data-cutting-choice="mermer" role="button" tabindex="0" aria-pressed="false" onclick="showCuttingSeries('mermer')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showCuttingSeries('mermer')}">
                 <img src="mermer-kesiciler-kapak.jpeg" alt="Bil-Pa mermer kesiciler kataloğu">
                 <div class="kategori-yazi">
@@ -263,6 +263,13 @@
                 </div>
             </div>
 
+            <div class="kategori-kart cutting-category-card" style="background:#080808" data-cutting-choice="porselen" role="button" tabindex="0" aria-pressed="false" onclick="showCuttingSeries('porselen')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showCuttingSeries('porselen')}">
+                <div class="kategori-yazi">
+                    <small data-i18n="products.professionalSeries">PROFESYONEL SERİ</small>
+                    <strong data-i18n="products.porcelainCutters">PORSELEN KESİCİ</strong>
+                    <span><span data-i18n="products.openCatalog">Kataloğu Aç</span> <b aria-hidden="true">→</b></span>
+                </div>
+            </div>
         </div>
 
         <div class="kategori-kartlar" aria-label="Ürün katalogları">
@@ -363,6 +370,11 @@
                 <p class="stone-subcategory-empty" hidden data-i18n="products.comingSoon">Bu kategorinin ürünleri yakında eklenecek.</p>
             </div>
 
+            <div id="porselen-kesiciler-serisi" class="pro-urunler">
+                <h2 data-i18n="products.porcelainCutters">Porselen Kesici</h2>
+                <div class="stone-subcategory-content" hidden></div>
+                <p class="stone-subcategory-empty" hidden data-i18n="products.comingSoon">Bu kategorinin ürünleri yakında eklenecek.</p>
+            </div>
         </div>
 
         <div id="mutfak" class="kategori">
