@@ -85,6 +85,7 @@ const translations = {
             professionalSeries: "PROFESYONEL SERİ",
             marbleCutters: "MERMER",
             graniteCutters: "GRANİT",
+            porcelainCutters: "PORSELEN KESİCİ",
             machineCutters: "MAKİNE KESİCİLER",
             drillers: "DELİCİLER",
             abrasives: "AŞINDIRICILAR",
@@ -836,6 +837,7 @@ const translations = {
             professionalSeries: "PROFESSIONAL SERIES",
             marbleCutters: "MARBLE",
             graniteCutters: "GRANITE",
+            porcelainCutters: "PORCELAIN CUTTERS",
             machineCutters: "MACHINE CUTTERS",
             drillers: "DRILL BITS",
             abrasives: "ABRASIVES",
@@ -1567,10 +1569,10 @@ document.addEventListener("DOMContentLoaded", () => {
 function openRequestedCatalog() {
     const catalog = new URLSearchParams(window.location.search).get("catalog");
     if (!catalog || !document.getElementById("urunler")) return;
-    if (catalog === "granit" || catalog === "mermer") {
+    if (catalog === "granit" || catalog === "mermer" || catalog === "porselen") {
         showCuttingSeries(catalog);
         const group = new URLSearchParams(window.location.search).get("group");
-        if (["makine", "deliciler", "asindiricilar"].includes(group)) {
+        if (catalog !== "porselen" && ["makine", "deliciler", "asindiricilar"].includes(group)) {
             showStoneSubcategory(catalog, group);
         }
     }
@@ -2140,7 +2142,8 @@ function showCuttingSeries(type) {
 
     const seriesTargets = {
         mermer: "mermer-kesiciler-serisi",
-        granit: "granit-kesiciler-serisi"
+        granit: "granit-kesiciler-serisi",
+        porselen: "porselen-kesiciler-serisi"
     };
     const target = document.getElementById(seriesTargets[type] || "");
     if (target) {
@@ -2150,7 +2153,7 @@ function showCuttingSeries(type) {
             card.setAttribute("aria-pressed", "false");
         });
         target.querySelector(".stone-subcategory-content").hidden = true;
-        target.querySelector(".stone-subcategory-empty").hidden = true;
+        target.querySelector(".stone-subcategory-empty").hidden = type !== "porselen";
         requestAnimationFrame(() => scrollToVisibleSection(target));
     }
 }
