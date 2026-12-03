@@ -114,6 +114,16 @@
   "description": "Mermer ve granit işleme malzemeleri ile mutfak ve banyo ürünlerinde tedarik ve teklif çözümleri."
 }
 </script>
+<style>
+#pro-serisi .pro-urun-grid,#k-serisi .pro-urun-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#pro-serisi .pro-urun-kart,#k-serisi .pro-urun-kart{min-width:0;display:flex;flex-direction:column}
+#pro-serisi .pro-urun-kart img,#k-serisi .pro-urun-kart img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#090909}
+#pro-serisi .pro-urun-icerik,#k-serisi .pro-urun-icerik{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:12px;min-width:0}
+#pro-serisi .pro-urun-icerik h3,#k-serisi .pro-urun-icerik h3{font-size:clamp(12px,1.4vw,17px);overflow-wrap:anywhere}
+#pro-serisi .pro-urun-icerik button,#k-serisi .pro-urun-icerik button{max-width:100%;white-space:normal;font-size:clamp(10px,1.1vw,13px);padding:10px 6px}
+@media(max-width:1024px){#pro-serisi .pro-urun-grid,#k-serisi .pro-urun-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){#pro-serisi .pro-urun-grid,#k-serisi .pro-urun-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#pro-serisi .pro-urun-icerik,#k-serisi .pro-urun-icerik{padding:8px}}
+</style>
 </head>
 
 <body>
