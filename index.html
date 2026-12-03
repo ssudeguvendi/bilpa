@@ -952,6 +952,56 @@
                 <p data-i18n="features.card3Text">Doğru ürün seçiminden kullanım sürecine kadar satış öncesi ve sonrası yanınızdayız.</p>
             </div>
         </div>
+        <figure class="bilpa-logistics" aria-label="Tedarik, yükleme ve sevkiyat animasyonu">
+            <svg viewBox="0 0 960 300" role="img" aria-label="Depoda hazırlanan koliler Bil-Pa kamyonuna yüklenir ve kamyon sevkiyata çıkar">
+                <defs>
+                    <linearGradient id="bpTruck" x2="0" y2="1"><stop stop-color="#555"/><stop offset="1" stop-color="#191919"/></linearGradient>
+                    <linearGradient id="bpGold" x2="0" y2="1"><stop stop-color="#efd394"/><stop offset="1" stop-color="#9b7436"/></linearGradient>
+                </defs>
+                <path d="M40 240H920" stroke="#655238" stroke-width="2"/>
+                <path d="M40 263H920" stroke="#a58b59" stroke-dasharray="28 24" opacity=".45"/>
+                <g stroke="#8f7951" stroke-width="2" fill="#171717">
+                    <path d="M55 235V91L190 35 325 91V235Z"/>
+                    <path d="M44 95 190 32 336 95" fill="none" stroke="#c9a96c" stroke-width="4"/>
+                    <rect x="85" y="110" width="95" height="125" rx="3" fill="#090909"/>
+                    <path d="M85 135H180M85 160H180M85 185H180M85 210H180" opacity=".5"/>
+                    <rect x="210" y="125" width="84" height="110" fill="#101010"/>
+                    <path d="M210 160H294M210 195H294"/>
+                </g>
+                <g fill="url(#bpGold)" stroke="#503b20"><rect x="218" y="133" width="32" height="25"/><rect x="254" y="133" width="32" height="25"/><rect x="218" y="169" width="32" height="25"/><rect x="254" y="169" width="32" height="25"/></g>
+                <text x="190" y="91" fill="#e3c58a" text-anchor="middle" font-size="19" letter-spacing="4">BIL-PA</text>
+                <g class="bp-truck">
+                    <rect x="408" y="107" width="235" height="112" rx="6" fill="url(#bpTruck)" stroke="#c9a96c" stroke-width="2"/>
+                    <path d="M643 143H710L749 181V219H643Z" fill="url(#bpGold)" stroke="#d8bd84" stroke-width="2"/>
+                    <path d="M657 152H704L728 178H657Z" fill="#202b31"/>
+                    <path d="M400 219H755" stroke="#a58b59" stroke-width="8"/>
+                    <text x="525" y="171" text-anchor="middle" fill="#e9cd91" font-size="30" font-weight="bold" letter-spacing="5">BIL-PA</text>
+                    <g fill="#080808" stroke="#8c8c8c" stroke-width="3"><circle cx="458" cy="228" r="20"/><circle cx="705" cy="228" r="20"/></g>
+                    <g fill="#c9a96c"><circle cx="458" cy="228" r="7"/><circle cx="705" cy="228" r="7"/></g>
+                    <rect x="738" y="193" width="12" height="7" rx="2" fill="#fff0bc"/>
+                </g>
+                <g class="bp-loading" fill="url(#bpGold)" stroke="#684d2b" stroke-width="1.5">
+                    <rect x="275" y="198" width="42" height="36" rx="2"/><path d="M296 198V234" stroke="#f5dda7"/>
+                </g>
+                <g class="bp-route" fill="none" stroke="#d4b477" stroke-width="2"><path d="M770 92H900" stroke-dasharray="6 8"/><path d="m889 83 11 9-11 9"/></g>
+            </svg>
+            <figcaption class="bp-stages"><span>01 · Tedarik / Supply</span><span>02 · Yükleme / Loading</span><span>03 · Sevkiyat / Delivery</span></figcaption>
+            <button class="bp-motion-toggle" type="button" aria-pressed="false" onclick="const f=this.closest('figure');const p=f.classList.toggle('bp-paused');this.setAttribute('aria-pressed',String(p));this.textContent=p?'▶':'Ⅱ';this.setAttribute('aria-label',p?'Animasyonu oynat / Play animation':'Animasyonu durdur / Pause animation')" aria-label="Animasyonu durdur / Pause animation">Ⅱ</button>
+        </figure>
+        <style>
+        .bilpa-logistics{position:relative;margin:32px auto 0;max-width:1100px;border:1px solid rgba(201,169,108,.25);border-radius:20px;background:radial-gradient(ellipse at 50% 80%,#24211c,#080808 72%);overflow:hidden;padding:clamp(12px,3vw,30px)}
+        .bilpa-logistics svg{display:block;width:100%;height:auto}
+        .bp-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;color:#e2c58e;font-size:clamp(10px,1.4vw,15px);letter-spacing:.03em;padding:8px 0 12px}
+        .bp-truck{animation:bp-drive 12s ease-in-out infinite}
+        .bp-loading{animation:bp-load 12s ease-in-out infinite}
+        .bp-route{animation:bp-signal 12s linear infinite}
+        .bp-motion-toggle{display:block;margin:4px auto 0;min-width:44px;min-height:44px;border:1px solid #a58b59;border-radius:50%;background:#141414;color:#e2c58e;cursor:pointer}
+        .bp-paused svg *{animation-play-state:paused!important}
+        @keyframes bp-drive{0%,48%{transform:translateX(0);opacity:1}75%{transform:translateX(560px);opacity:1}76%,85%{transform:translateX(560px);opacity:0}86%{transform:translateX(-100px);opacity:0}100%{transform:translateX(0);opacity:1}}
+        @keyframes bp-load{0%,8%{transform:translate(0,0);opacity:1}35%{transform:translate(148px,-75px);opacity:1}40%,92%{transform:translate(148px,-75px);opacity:0}93%{transform:translate(0,0);opacity:0}100%{transform:translate(0,0);opacity:1}}
+        @keyframes bp-signal{0%,45%,90%,100%{opacity:.2}55%,80%{opacity:1}}
+        @media(prefers-reduced-motion:reduce){.bilpa-logistics svg *{animation:none!important}.bp-motion-toggle{display:none}}
+        </style>
     </section>
 
     <section id="iletisim" class="contact reveal">
