@@ -141,7 +141,36 @@
                     <strong>BIL-PA</strong>
                     <small>TİCARET</small>
                 </span>
+                <div class="bp-logo-reveal" aria-hidden="true">
+                    <svg viewBox="0 0 600 150" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="bpMarble"><stop stop-color="#101010"/><stop offset=".45" stop-color="#303030"/><stop offset="1" stop-color="#080808"/></linearGradient>
+                            <radialGradient id="bpBlade"><stop stop-color="#777"/><stop offset=".7" stop-color="#d5d5d5"/><stop offset="1" stop-color="#656565"/></radialGradient>
+                            <pattern id="bpVeins" width="300" height="150" patternUnits="userSpaceOnUse"><rect width="300" height="150" fill="url(#bpMarble)"/><path d="M-10 130 60 95 83 100 150 45 205 55 310 0M20 0 65 38 130 42 190 105 300 130" fill="none" stroke="#b89a60" stroke-width="1.3" opacity=".7"/><path d="M0 110 90 70 150 75 240 10" fill="none" stroke="#777" opacity=".35"/></pattern>
+                        </defs>
+                        <rect class="bp-stone-left" width="300" height="150" fill="url(#bpVeins)"/>
+                        <rect class="bp-stone-right" x="300" width="300" height="150" fill="url(#bpVeins)"/>
+                        <g class="bp-disc-travel"><g class="bp-disc-spin"><circle cx="300" cy="30" r="36" fill="url(#bpBlade)" stroke="#e2c58e" stroke-width="5" stroke-dasharray="12 4"/><circle cx="300" cy="30" r="9" fill="#171717"/><path d="M300 0V18M300 42V60M270 30H288M312 30H330" stroke="#555" stroke-width="3"/></g><g class="bp-cut-sparks" stroke="#ffd17a" stroke-width="2"><path d="m300 65-38 25m38-25 45 18m-45-18-16 40m16-40 22 35"/></g></g>
+                    </svg>
+                </div>
             </div>
+            <style>
+            .hero-logo{position:relative;isolation:isolate}
+            .bp-logo-reveal{position:absolute;inset:-5px;z-index:3;pointer-events:none;overflow:hidden;border-radius:8px;animation:bp-intro-end 4s forwards}
+            .bp-logo-reveal svg{width:100%;height:100%;display:block}
+            .bp-stone-left,.bp-stone-right{animation-duration:4s;animation-fill-mode:forwards;animation-timing-function:ease-in-out}
+            .bp-stone-left{animation-name:bp-left}.bp-stone-right{animation-name:bp-right}
+            .bp-disc-travel{animation:bp-cut 4s ease-in-out forwards}
+            .bp-disc-spin{transform-box:fill-box;transform-origin:center;animation:bp-spin .32s linear 10}
+            .bp-cut-sparks{animation:bp-sparks 4s linear forwards}
+            @keyframes bp-left{0%,45%{transform:translateX(0)}85%,100%{transform:translateX(-320px)}}
+            @keyframes bp-right{0%,45%{transform:translateX(0)}85%,100%{transform:translateX(320px)}}
+            @keyframes bp-cut{0%{transform:translateY(-85px);opacity:0}10%{opacity:1}48%{transform:translateY(100px);opacity:1}60%,100%{transform:translateY(130px);opacity:0}}
+            @keyframes bp-spin{to{transform:rotate(360deg)}}
+            @keyframes bp-sparks{0%,12%,50%,100%{opacity:0}20%,35%,45%{opacity:1}27%,40%{opacity:.3}}
+            @keyframes bp-intro-end{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}
+            @media(prefers-reduced-motion:reduce){.bp-logo-reveal{display:none}}
+            </style>
             <div class="hero-category" data-i18n="hero.category">Mermer & Granit İşleme Malzemeleri</div>
 
             <h1 class="hero-title">
