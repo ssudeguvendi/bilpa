@@ -24,7 +24,7 @@
     </section>
   </main>
   <script>
-    const products={"1":{"title":"BİL-PA Porselen Delici 01","images":["AC394CAB-6F51-4289-919A-949DAC1FA412.png","CFEB97CD-3147-4B6E-9DF3-E1A7F9259DA1.png","C3442983-7C3E-45EF-A70E-F726143A7EF3.png"]}};
+    const products={"1":{"title":"BİL-PA Porselen Delici 01","images":["AC394CAB-6F51-4289-919A-949DAC1FA412.png","CFEB97CD-3147-4B6E-9DF3-E1A7F9259DA1.png","C3442983-7C3E-45EF-A70E-F726143A7EF3.png"]},"2":{"title":"BİL-PA Porselen Delici 02","images":["B9D89B4F-776E-4930-8673-1AC7DCE4E387.png","6ED62238-5663-4C90-91FE-13AEF5BAC6D9.png","1416FFEE-ABEF-4A9C-97CD-30E630E626F2.png"]}};
     const number=Math.min(9,Math.max(1,Number(new URLSearchParams(location.search).get("product"))||1));
     const product=products[number]||products[1];let current=0;const slider=document.getElementById("slider"),dots=document.getElementById("dots"),viewer=document.getElementById("viewer");
     document.getElementById("title").textContent=product.title;document.title=`${product.title} | Bil-Pa Ticaret`;
