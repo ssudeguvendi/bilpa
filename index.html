@@ -128,6 +128,20 @@
 .more-products-track .hardware-card{grid-column:1 / -1;justify-self:center;width:calc((100% - 18px)/2);box-sizing:border-box}
 @media(max-width:768px){.more-products-track .hardware-card{width:auto;flex:0 0 84%;justify-self:auto}}
 </style>
+<style>
+#moreProductsTitle .mp-rise,#moreProductsTitle .mp-shine{display:inline-block}
+#moreProductsTitle .mp-shine{position:relative}
+#moreProductsTitle .mp-shine::after{content:attr(data-text);position:absolute;inset:0;color:transparent;background:linear-gradient(110deg,transparent 38%,rgba(220,225,232,.85) 49%,#fff 50%,transparent 62%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;pointer-events:none;opacity:0}
+#moreProductsTitle::after{content:"";display:block;width: min(120px, 40%);height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#c0c5cc,transparent);transform:scaleX(0)}
+#moreProductsTitle.mp-ready:not(.mp-play) .mp-rise{opacity:0;transform:translateY(12px)}
+#moreProductsTitle.mp-play .mp-rise{animation:mpRise 1s ease-out both}
+#moreProductsTitle.mp-play .mp-shine::after{animation:mpShine 1.5s ease-in-out both}
+#moreProductsTitle.mp-play::after{animation:mpLine 1.1s .4s ease-out both}
+@keyframes mpRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mpShine{0%{opacity:0;background-position:100% 0}15%{opacity:1}85%{opacity:1}100%{opacity:0;background-position:0% 0}}
+@keyframes mpLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#moreProductsTitle.mp-ready .mp-rise{opacity:1!important;transform:none!important;animation:none!important}#moreProductsTitle::after{transform:scaleX(1);animation:none!important}#moreProductsTitle .mp-shine::after{animation:none!important}}
+</style>
 </head>
 
 <body>
@@ -816,7 +830,7 @@
 
     <section class="more-products reveal" aria-labelledby="moreProductsTitle">
         <span class="more-products-kicker">TAMAMLAYICI ÜRÜNLER</span>
-        <h2 id="moreProductsTitle">Aradığınız Her Şey Bil-Pa’da</h2>
+        <h2 id="moreProductsTitle"><span class="mp-rise">Aradığınız Her Şey</span> <span class="mp-shine" data-text="Bil-Pa’da">Bil-Pa’da</span></h2>
         <p class="more-products-intro">Kataloğumuzda yer almayan tamamlayıcı ürünler ve özel talepleriniz için bizimle iletişime geçebilirsiniz.</p>
         <div class="more-products-track">
             <a class="more-product-card" href="https://wa.me/905334026564?text=Merhaba%2C%20silikon%20ve%20uygulama%20ekipmanlar%C4%B1%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
@@ -1073,5 +1087,8 @@
     BIL-PA TICARET — Mermer & Granit Çözümleri
 </footer>
 <script defer src="quote-cart.js?v=20261106-4"></script>
+<script>
+(function(){const title=document.getElementById('moreProductsTitle');if(!title||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;title.classList.add('mp-ready');const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){title.classList.add('mp-play');observer.disconnect();}},{threshold:0.35});observer.observe(title);})();
+</script>
 </body>
 </html>
