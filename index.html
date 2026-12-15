@@ -129,9 +129,10 @@
 @media(max-width:768px){.more-products-track .hardware-card{width:auto;flex:0 0 84%;justify-self:auto}}
 </style>
 <style>
-#moreProductsTitle .mp-rise,#moreProductsTitle .mp-shine{display:inline-block;color:#fff!important;opacity:1}
+#moreProductsTitle{color:#d5d8dc!important;-webkit-text-fill-color:#d5d8dc!important;opacity:1!important;visibility:visible!important;background:none!important;text-shadow:0 1px 2px #000}
+#moreProductsTitle .mp-rise,#moreProductsTitle .mp-shine{display:inline-block;color:#d5d8dc!important;-webkit-text-fill-color:#d5d8dc!important;opacity:1;visibility:visible!important}
 #moreProductsTitle .mp-shine{position:relative}
-#moreProductsTitle .mp-shine::after{content:attr(data-text);position:absolute;inset:0;color:transparent;background:linear-gradient(110deg,transparent 38%,rgba(220,225,232,.85) 49%,#fff 50%,transparent 62%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;pointer-events:none;opacity:0}
+#moreProductsTitle .mp-shine::after{content:attr(data-text);position:absolute;inset:0;color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(110deg,transparent 38%,rgba(220,225,232,.85) 49%,#fff 50%,transparent 62%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;pointer-events:none;opacity:0}
 #moreProductsTitle::after{content:"";display:block;width: min(120px, 40%);height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#c0c5cc,transparent);transform:scaleX(0)}
 #moreProductsTitle.mp-ready:not(.mp-play) .mp-rise{opacity:1;transform:none}
 #moreProductsTitle.mp-play .mp-rise{animation:mpRise 1s ease-out both}
@@ -828,7 +829,7 @@
     </section>
 
 
-    <section class="more-products reveal" aria-labelledby="moreProductsTitle">
+    <section class="more-products" aria-labelledby="moreProductsTitle">
         <span class="more-products-kicker">TAMAMLAYICI ÜRÜNLER</span>
         <h2 id="moreProductsTitle"><span class="mp-rise">Aradığınız Her Şey</span> <span class="mp-shine" data-text="Bil-Pa’da">Bil-Pa’da</span></h2>
         <p class="more-products-intro">Kataloğumuzda yer almayan tamamlayıcı ürünler ve özel talepleriniz için bizimle iletişime geçebilirsiniz.</p>
