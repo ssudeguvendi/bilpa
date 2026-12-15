@@ -86,6 +86,7 @@ const translations = {
             marbleCutters: "MERMER",
             graniteCutters: "GRANİT",
             porcelainCutters: "PORSELEN KESİCİ",
+            porcelain: "PORSELEN", porcelainAdhesive: "Yapıştırıcı", porcelainDrill: "Delici",
             machineCutters: "MAKİNE KESİCİLER",
             drillers: "DELİCİLER",
             abrasives: "AŞINDIRICILAR",
@@ -838,6 +839,7 @@ const translations = {
             marbleCutters: "MARBLE",
             graniteCutters: "GRANITE",
             porcelainCutters: "PORCELAIN CUTTERS",
+            porcelain: "PORCELAIN", porcelainAdhesive: "Adhesive", porcelainDrill: "Drill",
             machineCutters: "MACHINE CUTTERS",
             drillers: "DRILL BITS",
             abrasives: "ABRASIVES",
@@ -1970,7 +1972,7 @@ function showCuttingSeries(type) {
             card.setAttribute("aria-pressed", "false");
         });
         target.querySelector(".stone-subcategory-content").hidden = true;
-        target.querySelector(".stone-subcategory-empty").hidden = type !== "porselen";
+        target.querySelector(".stone-subcategory-empty").hidden = true;
         requestAnimationFrame(() => scrollToVisibleSection(target));
     }
 }
