@@ -103,7 +103,7 @@
 @media(max-width:650px){.more-products{margin:48px auto 58px;padding:0 16px;text-align:left}.more-products-intro{margin-left:0}.more-products-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:13px;padding:2px 1px 12px;scrollbar-width:none}.more-products-track::-webkit-scrollbar{display:none}.more-product-card{flex:0 0 84%;min-height:210px;scroll-snap-align:start}.more-product-card img{min-height:210px}.more-products-note{text-align:center}.more-products-whatsapp{display:flex;width:100%;box-sizing:border-box}}
 
 </style>
-<script defer src="script.js?v=20261201-porcelain"></script>
+<script defer src="script.js?v=20261215-porcelain-group"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -302,22 +302,8 @@
                 </div>
             </div>
 
-            <div class="kategori-kart cutting-category-card" style="background:#080808" role="link" tabindex="0" onclick="location.href='porselen-kesici.html'" onkeydown="if(event.key==='Enter'){location.href='porselen-kesici.html'}">
-                <img src="E7301506-7090-4528-A19E-AB881E303109.png" alt="Porselen Kesici kataloğu">
-                <div class="kategori-yazi">
-                    <small data-i18n="products.professionalSeries">PROFESYONEL SERİ</small>
-                    <strong data-i18n="products.porcelainCutters">PORSELEN KESİCİ</strong>
-                    <span><span data-i18n="products.openCatalog">Kataloğu Aç</span> <b aria-hidden="true">→</b></span>
-                </div>
-            </div>
-            <a class="kategori-kart cutting-category-card" href="porselen-delici.html">
-                <img src="85D2A114-C603-483D-BE76-1A30F5C09204.png" alt="Porselen Delici kataloğu">
-                <div class="kategori-yazi"><small>PROFESYONEL SERİ</small><strong>PORSELEN DELİCİ</strong><span>Kataloğu Aç <b aria-hidden="true">→</b></span></div>
-            </a>
-            <a class="kategori-kart cutting-category-card" href="porselen-yapistirici.html">
-                <img src="75D5CE4B-582F-48A8-9B27-F8199DD7C1E2.png" alt="Porselen Yapıştırıcı kataloğu">
-                <div class="kategori-yazi"><small>PROFESYONEL SERİ</small><strong>PORSELEN YAPIŞTIRICI</strong><span>Kataloğu Aç <b aria-hidden="true">→</b></span></div>
-            </a>
+            <div class="kategori-kart cutting-category-card" data-cutting-choice="porselen" role="button" tabindex="0" aria-pressed="false" onclick="showCuttingSeries('porselen')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showCuttingSeries('porselen')}">
+<img src="E7301506-7090-4528-A19E-AB881E303109.png" alt="Porselen kataloğu"><div class="kategori-yazi"><small data-i18n="products.professionalSeries">PROFESYONEL SERİ</small><strong data-i18n="products.porcelain">PORSELEN</strong><span><span data-i18n="products.openCatalog">Kataloğu Aç</span> <b aria-hidden="true">→</b></span></div></div>
         </div>
 
         <div class="kategori-kartlar" aria-label="Ürün katalogları">
@@ -418,11 +404,9 @@
                 <p class="stone-subcategory-empty" hidden data-i18n="products.comingSoon">Bu kategorinin ürünleri yakında eklenecek.</p>
             </div>
 
-            <div id="porselen-kesiciler-serisi" class="pro-urunler">
-                <h2 data-i18n="products.porcelainCutters">Porselen Kesici</h2>
-                <div class="stone-subcategory-content" hidden></div>
-                <p class="stone-subcategory-empty" hidden data-i18n="products.comingSoon">Bu kategorinin ürünleri yakında eklenecek.</p>
-            </div>
+            <div id="porselen-kesiciler-serisi" class="pro-urunler"><h2 data-i18n="products.porcelain">Porselen</h2><div class="stone-subcategory-grid" aria-label="Porselen alt kategorileri"><button type="button" class="stone-subcategory-card has-cover" onclick="location.href='porselen-kesici.html'"><img src="E7301506-7090-4528-A19E-AB881E303109.png" alt="Porselen Kesici"><span class="stone-subcategory-overlay"><strong data-i18n="products.porcelainCutters">Kesici</strong><b aria-hidden="true">→</b></span></button>
+<button type="button" class="stone-subcategory-card has-cover" onclick="location.href='porselen-yapistirici.html'"><img src="75D5CE4B-582F-48A8-9B27-F8199DD7C1E2.png" alt="Porselen Yapıştırıcı"><span class="stone-subcategory-overlay"><strong data-i18n="products.porcelainAdhesive">Yapıştırıcı</strong><b aria-hidden="true">→</b></span></button>
+<button type="button" class="stone-subcategory-card has-cover" onclick="location.href='porselen-delici.html'"><img src="85D2A114-C603-483D-BE76-1A30F5C09204.png" alt="Porselen Delici"><span class="stone-subcategory-overlay"><strong data-i18n="products.porcelainDrill">Delici</strong><b aria-hidden="true">→</b></span></button></div><div class="stone-subcategory-content" hidden></div><p class="stone-subcategory-empty" hidden data-i18n="products.comingSoon">Bu kategorinin ürünleri yakında eklenecek.</p></div>
         </div>
 
         <div id="mutfak" class="kategori">
