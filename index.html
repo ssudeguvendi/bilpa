@@ -227,6 +227,9 @@
 .hero-cinematic .bilpa-new-slide .bilpa-fast-wheel{animation-duration:2s}
 @keyframes bilpaDiscSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.hero-cinematic .bilpa-new-slide .bilpa-spin-disc{animation:none}}
+.hero-cinematic .bilpa-new-slide:not(:has(.bilpa-spin-disc)) img{animation:bilpaSoftMotion 20s ease-in-out infinite;animation-delay:inherit}
+@keyframes bilpaSoftMotion{0%{transform:translateY(8px) scale(1)} 5%,17%{transform:translateY(0) scale(1.035)} 21%,100%{transform:translateY(-5px) scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.hero-cinematic .bilpa-new-slide:not(:has(.bilpa-spin-disc)) img{animation:none}}
 @keyframes bilpaNewFade{0%,100%{opacity:0} 3%,16.66%{opacity:1} 19.66%,99%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.hero-cinematic .bilpa-new-slide{animation:none;opacity:0}.hero-cinematic .bilpa-new-slide:first-of-type{opacity:1}}
 </style>
