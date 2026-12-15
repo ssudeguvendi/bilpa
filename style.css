@@ -3567,3 +3567,8 @@ section > h2{
         max-height:610px;
     }
 }
+
+/* Center the lone porcelain card on the two-column stone catalog layout. */
+@media(min-width:761px) and (max-width:1050px){
+ #stoneProcessingCatalogs > [data-cutting-choice="porselen"]{grid-column:1 / -1;width:calc((100% - clamp(20px,2.8vw,36px))/2);justify-self:center;box-sizing:border-box;}
+}
