@@ -125,10 +125,8 @@
 @media(max-width:640px){#pro-serisi .pro-urun-grid,#k-serisi .pro-urun-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#pro-serisi .pro-urun-icerik,#k-serisi .pro-urun-icerik{padding:8px}}
 </style>
 <style>
-.more-products-track.hardware-track{display:flex;justify-content:center;overflow:visible;margin-top:18px;padding:0}
-.hardware-track .more-product-card{flex:0 1 calc((100% - 18px)/2);width:calc((100% - 18px)/2);min-width:0;min-height:0;aspect-ratio: 16 / 10}
-.hardware-track .more-product-card img{width:100%;height:100%;min-height:0;object-fit:contain}
-@media(max-width:768px){.more-products-track.hardware-track .more-product-card{flex:0 1 84%;width:84%;min-height:0;aspect-ratio:16 / 10}}
+.more-products-track .hardware-card{grid-column:1 / -1;justify-self:center;width:calc((100% - 18px)/2);box-sizing:border-box}
+@media(max-width:768px){.more-products-track .hardware-card{width:auto;flex:0 0 84%;justify-self:auto}}
 </style>
 </head>
 
@@ -845,9 +843,7 @@
                 <img src="beton-delme-karotlari.jpeg" alt="Bil-Pa Beton Delme Karotları" loading="lazy">
                 <span class="more-product-label">Beton Delme Karotları</span>
             </a>
-        </div>
-        <div class="more-products-track hardware-track">
-            <a class="more-product-card" href="https://wa.me/905334026564?text=Merhaba%2C%20h%C4%B1rdavat%20%C3%BCr%C3%BCnleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+            <a class="more-product-card hardware-card" href="https://wa.me/905334026564?text=Merhaba%2C%20h%C4%B1rdavat%20%C3%BCr%C3%BCnleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
                 <img src="EE651AA1-57B0-4458-84FE-4A935AD31ADB.jpeg" alt="Bil-Pa hırdavat ürünleri" loading="lazy">
                 <span class="more-product-label">Hırdavat</span>
             </a>
