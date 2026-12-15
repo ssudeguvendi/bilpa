@@ -227,7 +227,10 @@
 .hero-cinematic .bilpa-new-slide .bilpa-fast-wheel{animation:bilpaMechanicalWheel 8s linear infinite;backface-visibility:visible}
 @keyframes bilpaMechanicalWheel{0%{transform:perspective(900px) rotateY(0deg)} 25%{transform:perspective(900px) rotateY(90deg)} 50%{transform:perspective(900px) rotateY(180deg)} 75%{transform:perspective(900px) rotateY(270deg)} 100%{transform:perspective(900px) rotateY(360deg)}} 
 @media(prefers-reduced-motion:reduce){.hero-cinematic .bilpa-new-slide .bilpa-fast-wheel{animation:none}}
-.hero-cinematic .bilpa-new-slide .bilpa-single-silver{clip-path:none;object-fit:contain}
+.hero-cinematic .bilpa-new-slide:has(.bilpa-single-silver){display:grid;place-items:center;container-type:size}
+.hero-cinematic .bilpa-new-slide .bilpa-single-silver{position:relative;inset:auto;width:min(100cqw,100cqh);height:auto;aspect-ratio:1;object-fit:contain;clip-path:ellipse(39.65% 39.8% at 49.45% 44.55%);transform-origin:49.45% 44.55%;animation:bilpaSilverCentered 12s linear infinite}
+@keyframes bilpaSilverCentered{from{transform:translate(.55%,5.45%) rotate(0deg)}to{transform:translate(.55%,5.45%) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.hero-cinematic .bilpa-new-slide .bilpa-single-silver{animation:none;transform:translate(.55%,5.45%)}}
 @keyframes bilpaDiscSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.hero-cinematic .bilpa-new-slide .bilpa-spin-disc{animation:none}}
 .hero-cinematic .bilpa-new-slide:not(:has(.bilpa-spin-disc)) img{animation:bilpaSoftMotion 17s ease-in-out infinite;animation-delay:inherit}
