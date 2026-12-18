@@ -134,7 +134,17 @@
 #moreProductsTitle .mp-rise,#moreProductsTitle .mp-shine{display:inline;color:#dce0e5!important;-webkit-text-fill-color:currentColor!important}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){#moreProductsTitle .mp-rise,#moreProductsTitle .mp-shine{background:linear-gradient(180deg,#f5f6f8 12%,#c5cbd2 48%,#a8b0ba 52%,#e1e5e9 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent!important;text-shadow:none}}
 </style>
-</head>
+<style>
+#mutfak.active{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:18px}
+#mutfak.active > :not(.seri-kart){flex:0 0 100%;min-width:0}
+#mutfak.active > .seri-kart{box-sizing:border-box;flex:0 0 calc((100% - 36px)/3);width:calc((100% - 36px)/3);min-width:0;margin:0;display:flex;flex-direction:column}
+#mutfak > .seri-kart > img{display:block;width:100%;height:auto;aspect-ratio: 4/3;object-fit:cover}
+#mutfak > .seri-kart > .seri-icerik{display:flex;flex-direction:column;align-items:center;justify-content:space-between;flex:1;padding:16px 10px;gap:12px}
+#mutfak > .seri-kart h3{font-size:clamp(16px,2vw,26px);margin:0;line-height:1.2}
+#mutfak > .seri-kart button{font-size:clamp(10px,1.2vw,14px);padding:10px 12px;max-width:100%;white-space:normal}
+@media(max-width:1050px){#mutfak.active{gap:12px}#mutfak.active > .seri-kart{flex-basis:calc((100% - 12px)/2);width:calc((100% - 12px)/2)}}
+@media(max-width:600px){#mutfak > .seri-kart{border-radius:12px}#mutfak > .seri-kart > .seri-icerik{padding:12px 6px;gap:8px}#mutfak > .seri-kart button{padding:8px 6px}}
+</style></head>
 
 <body>
 <header class="hero">
