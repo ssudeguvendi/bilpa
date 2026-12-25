@@ -1106,5 +1106,47 @@
 </footer>
 <script defer src="quote-cart.js?v=20261106-4"></script>
 
-</body>
+<style id="stone-premium-v2">
+#stoneProcessingCatalogs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px auto}
+#stoneProcessingCatalogs[hidden]{display:none!important}
+#stoneProcessingCatalogs .cutting-category-card{min-height:0;height:clamp(90px,15vw,175px);border:1px solid #454545;border-radius:12px;overflow:hidden}
+#stoneProcessingCatalogs .cutting-category-card .kategori-yazi{min-height:0;padding:8px;background:linear-gradient(transparent,#080808);color:#eee}
+#stoneProcessingCatalogs .kategori-yazi small,#stoneProcessingCatalogs .kategori-yazi span{display:none}
+#stoneProcessingCatalogs .cutting-category-card .kategori-yazi strong{font-size:clamp(11px,2vw,22px);color:#eee}
+#stoneProcessingCatalogs [aria-pressed=true],.stone-subcategory-card[aria-pressed=true]{border-color:#ddd!important;box-shadow:inset 0 -3px #ddd}
+.stone-subcategory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px auto}
+.stone-subcategory-card.has-cover{min-height:clamp(85px,14vw,160px);border:1px solid #454545;border-radius:10px}
+.stone-subcategory-card.has-cover .stone-subcategory-overlay{padding:20px 6px 8px;color:#eee;font-size:clamp(10px,1.5vw,16px);gap:3px}
+.stone-subcategory-card.has-cover .stone-subcategory-overlay b{color:#ddd}
+.stone-subcategory-content .granite-product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stone-subcategory-content .granite-product-card{border-color:#444;background:#141414;box-shadow:none}
+.stone-subcategory-content .granite-product-open{color:#eee;border-color:#555;background:#202020}
+.stone-subcategory-content .granite-product-card:hover{border-color:#ddd}
+.bp-stone-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;color:#eee}
+.bp-stone-tools input,.bp-stone-tools button,.bp-stone-compare{background:#202020;color:#eee;border:1px solid #555;border-radius:8px;padding:10px;font:inherit;min-width:0}
+.bp-stone-tools input{flex:1 1 160px}
+.bp-stone-filtered{display:none!important}
+.bp-stone-compare{display:block;margin:5px 0;font-size:12px}
+.bp-stone-dialog{background:#141414;color:#eee;border:1px solid #666;border-radius:14px;width:min(94vw,680px);max-height:85vh;overflow:auto;padding:18px}
+.bp-stone-dialog::backdrop{background:#000a}
+.bp-stone-dialog table{width:100%;border-collapse:collapse;font-size:13px}
+.bp-stone-dialog td,.bp-stone-dialog th{padding:8px;border-bottom:1px solid #555;text-align:left;overflow-wrap:anywhere}
+.bp-stone-dialog button{background:#333;color:#fff;border:1px solid #777;padding:10px;border-radius:6px}
+@media(max-width:1050px){.stone-subcategory-content .granite-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.stone-subcategory-content .granite-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+</style><script id="stone-premium-tools">
+document.addEventListener('DOMContentLoaded',()=>{
+document.querySelectorAll('.stone-subcategory-content .granite-product-grid').forEach(grid=>{
+const cards=[...grid.querySelectorAll('a.granite-product-card')];if(!cards.length)return;
+const bar=document.createElement('div');bar.className='bp-stone-tools';
+const input=document.createElement('input');input.type='search';input.placeholder='Ölçü, M14, ürün ara / Search';input.setAttribute('aria-label',input.placeholder);
+const compare=document.createElement('button');compare.type='button';compare.textContent='Karşılaştır / Compare (0)';
+bar.append(input,compare);grid.before(bar);
+const selected=new Set();const label=c=>c.querySelector('img')?.alt||c.textContent.trim();
+cards.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='bp-stone-compare';b.textContent='+ Karşılaştır';b.setAttribute('aria-pressed','false');c.after(b);b.addEventListener('click',()=>{if(selected.has(c))selected.delete(c);else if(selected.size<3)selected.add(c);else return;b.textContent=selected.has(c)?'✓ Seçildi':'+ Karşılaştır';b.setAttribute('aria-pressed',String(selected.has(c)));compare.textContent='Karşılaştır / Compare ('+selected.size+')';});const wrap=document.createElement('div');wrap.style.minWidth='0';c.before(wrap);wrap.append(c,b);new MutationObserver(()=>{wrap.hidden=c.hidden;}).observe(c,{attributes:true,attributeFilter:['hidden']});wrap.hidden=c.hidden;});
+input.addEventListener('input',()=>{const q=input.value.toLocaleLowerCase('tr').trim();cards.forEach(c=>c.parentElement.classList.toggle('bp-stone-filtered',!label(c).toLocaleLowerCase('tr').includes(q)));});
+compare.addEventListener('click',()=>{if(!selected.size)return;const d=document.createElement('dialog');d.className='bp-stone-dialog';const close=document.createElement('button');close.textContent='Kapat / Close';close.onclick=()=>d.close();d.append(close);const h=document.createElement('h3');h.textContent='Ürün karşılaştırma';d.append(h);const t=document.createElement('table');for(const c of selected){const row=t.insertRow();const a=row.insertCell();a.textContent=label(c);const cell=row.insertCell();const link=document.createElement('a');link.href=c.href;link.textContent='Teknik detay';link.style.color='#eee';cell.append(link);}d.append(t);document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal();});
+});
+});
+</script></body>
 </html>
