@@ -144,6 +144,13 @@
 #mutfak > .seri-kart button{font-size:clamp(10px,1.2vw,14px);padding:10px 12px;max-width:100%;white-space:normal}
 @media(max-width:1050px){#mutfak.active{gap:12px}#mutfak.active > .seri-kart{flex-basis:calc((100% - 12px)/2);width:calc((100% - 12px)/2)}}
 @media(max-width:600px){#mutfak > .seri-kart{border-radius:12px}#mutfak > .seri-kart > .seri-icerik{padding:12px 6px;gap:8px}#mutfak > .seri-kart button{padding:8px 6px}}
+</style><style>
+.granite-product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.granite-product-grid .granite-product-card{min-width:0;display:flex;flex-direction:column;border-radius:14px}
+.granite-product-grid .granite-product-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}
+.granite-product-grid .granite-product-open{position:static;display:flex;align-items:center;justify-content:center;flex:1;margin:8px;padding:8px 4px;font-size:clamp(10px,1.1vw,13px);letter-spacing:0;line-height:1.35;border-radius:8px;white-space:normal}
+@media(max-width:1050px){.granite-product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(max-width:760px){.granite-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.granite-product-grid .granite-product-open{margin:5px}}
 </style></head>
 
 <body>
